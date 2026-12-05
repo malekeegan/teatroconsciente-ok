@@ -671,10 +671,15 @@ img,iframe{max-width:100%}
         </fieldset>
         <div id="v-bloque-exp" class="tc-bloque" hidden="">
           <div class="tc-campo">
-            <label for="v_exp_detalle">¿Tenés experiencia en clases de teatro? <span class="tc-req" aria-hidden="true">*</span></label>
-            <span class="tc-ayuda">Si tenés, contanos cuándo, dónde y con qué docentes.</span>
+            <label for="v_exp_detalle">Contanos más sobre tu formación. <span class="tc-req" aria-hidden="true">*</span></label>
+            <span class="tc-ayuda">En qué años, dónde y con qué docentes.</span>
             <textarea id="v_exp_detalle" name="experiencia_detalle" required=""></textarea>
           </div>
+        </div>
+
+        <div class="tc-campo">
+          <label for="v_comentarios">¿Querés comentarnos algo más? <span class="tc-ayuda" style="display:inline">(opcional)</span></label>
+          <textarea id="v_comentarios" name="comentarios"></textarea>
         </div>
 
         <!-- Curso y horario: vienen del botón "Inscribirme" que tocó la persona -->
@@ -805,7 +810,7 @@ img,iframe{max-width:100%}
   var LABELS={
     correo:'Correo electrónico', nombre:'Nombre y apellido', edad:'Edad', whatsapp:'WhatsApp',
     como_conociste:'Cómo conociste Teatro Consciente', experiencia:'Si tenés experiencia teatral',
-    experiencia_detalle:'Tu experiencia en clases de teatro', inscripcion:'A qué te querés inscribir',
+    experiencia_detalle:'Contanos más sobre tu formación', inscripcion:'A qué te querés inscribir',
     horarios:'Día y horario'
   };
 
