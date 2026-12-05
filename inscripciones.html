@@ -146,19 +146,26 @@ img,iframe{max-width:100%}
   .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
 
   /* ===== Títulos ===== */
-  .ins-main{padding-bottom:clamp(60px,9vw,110px)}
+  .ins-main{padding-top:var(--ins-hdr,68px);padding-bottom:clamp(60px,9vw,110px)}
   .ins-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#B23A2A}
   .ins-eyebrow::before{content:"";width:28px;height:1px;background:#B23A2A}
   .ins-h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacing:-.015em;margin:0}
   .ins-h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.01em;margin:0}
   .ins-h1 i,.ins-h2 i,.ins-h3 i{font-style:italic}
   .ins-sec{padding-top:clamp(44px,7vw,84px);scroll-margin-top:72px}
+  #verano.ins-sec{padding-top:clamp(64px,10vw,128px)}
   .ins-top{padding-top:clamp(36px,6vw,72px)}
 
   /* ===== Accesos rojos ===== */
-  .ins-accesos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(22px,4vw,40px)}
-  .ins-acceso{position:relative;display:flex;flex-direction:column;min-height:clamp(150px,22vw,230px);background:#B23A2A;color:#F4F1E9;border-radius:18px;padding:clamp(16px,2.6vw,30px);transition:background .2s ease}
-  .ins-acceso:hover{background:#9a3123}
+  .ins-accesos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(44px,8vw,96px)}
+  .ins-acceso{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(150px,22vw,230px);background:#B23A2A;color:#F4F1E9;border-radius:18px;padding:clamp(16px,2.6vw,30px);transition:background .2s ease,transform .25s ease,box-shadow .25s ease}
+  .ins-acceso:hover{background:#9a3123;transform:translateY(-4px);box-shadow:0 16px 34px rgba(27,22,19,.22)}
+  .ins-acceso .t,.ins-acceso .s{position:relative;z-index:1}
+  .ins-circ{z-index:1}
+  /* Palabra gigante de fondo (marca de agua) */
+  .ins-wm{position:absolute;left:-.04em;bottom:-.2em;z-index:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(58px,15vw,200px);line-height:1;color:#F4F1E9;opacity:.13;pointer-events:none;white-space:nowrap;transition:transform .5s ease}
+  .ins-acceso:hover .ins-wm{transform:translateX(-8px)}
+  @media (prefers-reduced-motion:reduce){ .ins-acceso,.ins-wm{transition:none} .ins-acceso:hover{transform:none} .ins-acceso:hover .ins-wm{transform:none} }
   .ins-acceso .t{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.4vw,40px);line-height:1.05}
   .ins-acceso .t i{font-style:italic}
   .ins-acceso .s{font-size:clamp(11px,1.3vw,14px);margin-top:8px;opacity:.9}
@@ -255,10 +262,10 @@ img,iframe{max-width:100%}
 <style>/* Aviso de preinscripción en una sola línea */
 .tc-pre{flex-wrap:nowrap !important}.tc-pre span{white-space:nowrap}
 @media (max-width:480px){.tc-pre{gap:10px !important;padding:9px 12px !important;font-size:clamp(11.5px,3.4vw,13px) !important}.tc-pre a{padding:8px 13px !important;font-size:clamp(9.5px,2.7vw,10.5px) !important;letter-spacing:.1em !important}}</style>
+<script>(function(){function fit(){var h=document.querySelector('.ins-main');var b=h&&h.previousElementSibling;while(b&&!(b.style&&b.style.position==='fixed'))b=b.previousElementSibling;if(b&&b.offsetHeight)document.documentElement.style.setProperty('--ins-hdr',b.offsetHeight+'px');}document.addEventListener('DOMContentLoaded',fit);window.addEventListener('load',fit);window.addEventListener('resize',fit);})();</script>
 </head>
 <body>
 
-<div class="tc-pre" style="background:#F2F0EB;color:#3a352f;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,28px);padding:11px clamp(16px,5vw,40px);font-size:clamp(12px,1.4vw,14px);flex-wrap:wrap;font-family:'DM Sans',sans-serif"><span>Sumate a nuestras clases</span><a href="inscripciones.html" style="background:#B23A2A;color:#F4F1E9;padding:10px 22px;border-radius:999px;font-size:11px;letter-spacing:.14em;white-space:nowrap">INSCRIBIRME</a></div>
 <div style="position:fixed;top:0;left:0;right:0;z-index:40;background:#B23A2A;color:#EDE8DF">
   <div style="max-width:min(1560px,96vw);margin:0 auto;display:flex;align-items:center;justify-content:flex-end;padding:18px clamp(20px,5vw,80px)">
     <div style="display:flex;align-items:center;gap:clamp(16px,3vw,32px)">
@@ -305,11 +312,13 @@ img,iframe{max-width:100%}
         <a class="ins-acceso" href="#verano">
           <span class="t">clases de <i>verano</i></span>
           <span class="s">Enero y febrero</span>
+          <span class="ins-wm" aria-hidden="true">verano</span>
           <span class="ins-circ" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span>
         </a>
         <a class="ins-acceso" href="#anual">
           <span class="t">clases anuales <i>2027</i></span>
           <span class="s">Desde marzo</span>
+          <span class="ins-wm" aria-hidden="true">2027</span>
           <span class="ins-circ" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span>
         </a>
       </div>
@@ -385,14 +394,12 @@ img,iframe{max-width:100%}
               <div class="ins-hora">Viernes <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Gonza Saludjián</div>
               <div class="ins-con">$ 160.000</div>
-              <span class="ins-pill llena">Con experiencia</span>
               <button type="button" class="ins-insc" data-clase="Montaje de obra" data-horario="Viernes 18:30 a 21:30 · con Gonza Saludjián" data-valor="Montaje teatral | Viernes 18:30 a 21:30 | Gonzalo Saludjian">Inscribirme</button>
             </li>
             <li>
               <div class="ins-hora">Sábado <i>10:30 a 13:30</i></div>
               <div class="ins-con">con Gonza Gravano</div>
               <div class="ins-con">$ 160.000</div>
-              <span class="ins-pill llena">Con experiencia</span>
               <button type="button" class="ins-insc" data-clase="Montaje de obra" data-horario="Sábado 10:30 a 13:30 · con Gonza Gravano" data-valor="Montaje teatral | Sábados 10:30 a 13:30 | Gonzalo Gravano">Inscribirme</button>
             </li>
           </ul>
