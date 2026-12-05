@@ -595,13 +595,9 @@ img,iframe{max-width:100%}
     </div>
 
     <!-- ===== Para todos ===== -->
-    <fieldset class="tc-campo">
-      <legend>Estamos evaluando abrir un taller de verano. ¿Te interesaría? <span class="tc-req" aria-hidden="true">*</span></legend>
-      <div class="tc-opciones">
-        <label class="tc-opcion"><input type="radio" name="taller_verano" value="Sí" required=""> Sí</label>
-        <label class="tc-opcion"><input type="radio" name="taller_verano" value="No"> No</label>
-      </div>
-    </fieldset>
+    <!-- La pregunta del taller de verano se sacó del formulario.
+         Seguimos mandando el campo para que la planilla reciba las mismas columnas de siempre. -->
+    <input type="hidden" name="taller_verano" value="(pregunta retirada)">
 
     <div class="tc-campo">
       <label for="comentarios">¿Querés comentarnos algo más? <span class="tc-ayuda" style="display:inline">(opcional)</span></label>
@@ -717,7 +713,7 @@ img,iframe{max-width:100%}
       form.querySelectorAll('.tc-invalid').forEach(function(el){ el.classList.remove('tc-invalid'); });
       var errores = [], primero = null;
       function add(el, msg){ errores.push(msg); if(!primero) primero = el; }
-      ['es_alumno','continuidad','taller_verano'].forEach(function(name){
+      ['es_alumno','continuidad'].forEach(function(name){
         var group = form.querySelectorAll('input[name="'+name+'"]');
         if(!group.length || group[0].disabled) return;
         var checked = Array.prototype.some.call(group, function(r){ return r.checked; });
