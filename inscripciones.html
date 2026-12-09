@@ -263,6 +263,8 @@ img,iframe{max-width:100%}
 .tc-pre{flex-wrap:nowrap !important}.tc-pre span{white-space:nowrap}
 @media (max-width:480px){.tc-pre{gap:10px !important;padding:9px 12px !important;font-size:clamp(11.5px,3.4vw,13px) !important}.tc-pre a{padding:8px 13px !important;font-size:clamp(9.5px,2.7vw,10.5px) !important;letter-spacing:.1em !important}}</style>
 <script>(function(){function fit(){var h=document.querySelector('.ins-main');var b=h&&h.previousElementSibling;while(b&&!(b.style&&b.style.position==='fixed'))b=b.previousElementSibling;if(b&&b.offsetHeight)document.documentElement.style.setProperty('--ins-hdr',b.offsetHeight+'px');}document.addEventListener('DOMContentLoaded',fit);window.addEventListener('load',fit);window.addEventListener('resize',fit);})();</script>
+<style>/* Links directos: que la tarjeta no quede tapada por la barra */
+.ins-card[id]{scroll-margin-top:110px}</style>
 </head>
 <body>
 
@@ -315,7 +317,7 @@ img,iframe{max-width:100%}
           <span class="ins-wm" aria-hidden="true">verano</span>
           <span class="ins-circ" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span>
         </a>
-        <a class="ins-acceso" href="#anual">
+        <a class="ins-acceso" href="#clases2027">
           <span class="t">clases anuales <i>2027</i></span>
           <span class="s">Desde marzo</span>
           <span class="ins-wm" aria-hidden="true">2027</span>
@@ -329,7 +331,7 @@ img,iframe{max-width:100%}
       <p class="ins-eyebrow">Seguí entrenando</p>
       <h2 class="ins-h2">clases de <i>verano</i></h2>
       <div class="ins-cards">
-        <article class="ins-card">
+        <article class="ins-card" id="actuacion">
           <button type="button" class="ins-card-hd" aria-expanded="false" aria-controls="h0">
             <span class="ins-h3">taller de <i>actuación</i></span>
             <p>Entrenamiento actoral semanal para no frenar en verano.</p>
@@ -381,7 +383,7 @@ img,iframe{max-width:100%}
             </li>
           </ul>
         </article>
-        <article class="ins-card">
+        <article class="ins-card" id="montaje">
           <button type="button" class="ins-card-hd" aria-expanded="false" aria-controls="h1">
             <span class="ins-h3">montaje de <i>obra</i></span>
             <span class="ins-pill llena">Últimos cupos</span>
@@ -404,7 +406,7 @@ img,iframe{max-width:100%}
             </li>
           </ul>
         </article>
-        <article class="ins-card">
+        <article class="ins-card" id="combate">
           <button type="button" class="ins-card-hd" aria-expanded="false" aria-controls="h2">
             <span class="ins-h3">combate <i>escénico</i></span>
             <p>Técnica, coordinación y recursos para resolver peleas en escena con seguridad.</p>
@@ -421,7 +423,7 @@ img,iframe{max-width:100%}
             </li>
           </ul>
         </article>
-        <article class="ins-card">
+        <article class="ins-card" id="vocal">
           <button type="button" class="ins-card-hd" aria-expanded="false" aria-controls="h3">
             <span class="ins-h3">expresión vocal para <i>teatro</i></span>
             <p>Respiración, proyección y dicción para el escenario. La voz como herramienta de actuación.</p>
@@ -442,7 +444,7 @@ img,iframe{max-width:100%}
     </section>
 
     <!-- ===== Clases anuales 2027 ===== -->
-    <section class="ins-sec" id="anual">
+    <section class="ins-sec" id="clases2027">
       <p class="ins-eyebrow">Preinscripción abierta</p>
       <h2 class="ins-h2">clases anuales <i>2027</i></h2>
       <div class="ins-anual">
@@ -1034,5 +1036,34 @@ img,iframe{max-width:100%}
     });
   })();
 });</script>
+<script>
+/* ---- Links directos ----
+   /inscripciones.html#actuacion  #montaje  #combate  #vocal  -> abre esa tarjeta
+   /inscripciones.html#verano  #clases2027                        -> va a la sección
+   /inscripciones.html#preinscripcion                         -> abre el formulario 2027 */
+(function(){
+  function irAlHash(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(!id) return;
+    /* link viejo #anual: sigue funcionando y pasa a #clases2027 */
+    if(id==='anual'){ history.replaceState(null,'','#clases2027'); document.getElementById('clases2027').scrollIntoView(); return; }
+    if(id==='preinscripcion'){
+      var b=document.getElementById('abrir-anual');
+      if(b){ document.getElementById('clases2027').scrollIntoView(); b.click(); }
+      return;
+    }
+    var el=document.getElementById(id);
+    if(!el || !el.classList.contains('ins-card')) return;
+    if(!el.classList.contains('abierta')){
+      el.classList.add('abierta');
+      var hd=el.querySelector('.ins-card-hd');
+      if(hd) hd.setAttribute('aria-expanded','true');
+    }
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+  }
+  window.addEventListener('hashchange',irAlHash);
+  if(document.readyState==='complete') irAlHash(); else window.addEventListener('load',irAlHash);
+})();
+</script>
 </body>
 </html>
