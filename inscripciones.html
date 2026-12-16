@@ -224,6 +224,34 @@ img,iframe{max-width:100%}
   .tc-form label.tc-opcion{display:flex;align-items:center;padding:13px 15px}
   .tc-form .tc-opcion input{margin:0}
   body.ins-bloqueado{overflow:hidden}
+  /* Info dentro de cada curso */
+  .ins-horarios li.ins-datos,.ins-horarios li.ins-grupo,.ins-horarios li.ins-nota{display:block}
+  .ins-info{display:grid;grid-template-columns:max-content 1fr;gap:9px 18px;margin:0;font-size:14px;line-height:1.5}
+  .ins-horarios li.ins-datos{padding:18px 0 20px}
+  .ins-info dt{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B23A2A;padding-top:3px}
+  .ins-info dd{margin:0;color:#26221F}
+  @media (max-width:420px){ .ins-info{grid-template-columns:1fr;gap:2px} .ins-info dd{margin-bottom:10px} }
+  .ins-horarios li.ins-grupo{padding:20px 0 4px}
+  .ins-horarios li.ins-grupo .ins-pill{margin:0}
+  .ins-info dt.ins-solo{grid-column:1 / -1;margin-top:10px}
+  .ins-horarios li.ins-datos:has(.ins-solo){padding-bottom:6px}
+  .ins-horarios li.ins-datos:has(.ins-solo) + li{border-top:0}
+  .ins-acl{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#8a8279}
+  .ins-horarios li.ins-grupo + li{border-top:0;padding-top:8px}
+  .ins-nota{font-size:13px;line-height:1.55;color:#4a443d;margin:0}
+  .ins-horarios li.ins-nota{padding:16px 0 14px}
+  .ins-nota a{color:#B23A2A;text-decoration:underline}
+  /* Card anual desplegable: encabezado rojo, contenido claro como los demás cursos */
+  .ins-cards-anual{grid-template-columns:1fr}
+  .ins-card-anual{border-color:#B23A2A;overflow:hidden}
+  .ins-card-anual .ins-card-hd{background:#B23A2A;color:#F4F1E9;border-radius:0}
+  .ins-card-anual .ins-card-hd p{color:rgba(244,241,233,.9);max-width:46ch}
+  .ins-card-anual .ins-flecha{color:#F4F1E9}
+  .ins-card-anual .ins-horarios{padding-top:22px;padding-bottom:clamp(20px,3vw,30px)}
+  .ins-card-anual .ins-info{max-width:720px}
+  .ins-card-anual .ins-anual-btn{display:inline-flex;margin-top:24px;background:#B23A2A;color:#F4F1E9 !important}
+  .ins-card-anual .ins-anual-btn:hover{background:#9a3123}
+  .ins-card-anual .ins-nota{margin-top:14px}
 </style>
 <script type="application/ld+json">
 {
@@ -338,47 +366,37 @@ img,iframe{max-width:100%}
             <svg class="ins-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
           </button>
           <ul class="ins-horarios" id="h0">
-            <li class="ins-dur">2 meses | Del 5/1 al 28/2</li>
+            <li class="ins-datos"><dl class="ins-info"><dt>Duración</dt><dd>2 meses: enero y febrero<span class="ins-acl">Si te gusta, después podés continuar con tu grupo, de marzo a diciembre, en las clases anuales.</span></dd><dt>Frecuencia</dt><dd>1 clase por semana, de 3 horas</dd><dt>Valor</dt><dd>$ 90.000 por mes</dd><dt>Dónde</dt><dd>Zufriategui 1387, Vicente López</dd><dt>Inscripción</dt><dd>Elegí tu grupo, completá el formulario de inscripción y te contactamos por WhatsApp en los próximos días para confirmar tu lugar.</dd><dt class="ins-solo">Elegí tu grupo</dt></dl></li>
+            <li class="ins-grupo"><span class="ins-pill llena">Principiantes</span></li>
             <li>
               <div class="ins-hora">Martes <i>10:30 a 13:30</i></div>
               <div class="ins-con">con Lucía García</div>
-              <div class="ins-con">$ 90.000 por mes</div>
-              <span class="ins-pill linea">Sin experiencia</span>
               <button type="button" class="ins-insc" data-clase="Taller de actuación" data-horario="Martes 10:30 a 13:30 · con Lucía García" data-valor="Martes 10:30 a 13:30 | Lu García | Sin experiencia">Inscribirme</button>
             </li>
             <li>
               <div class="ins-hora">Martes <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Lucía García</div>
-              <div class="ins-con">$ 90.000 por mes</div>
-              <span class="ins-pill linea">Sin experiencia</span>
               <button type="button" class="ins-insc" data-clase="Taller de actuación" data-horario="Martes 18:30 a 21:30 · con Lucía García" data-valor="Martes 18:30 a 21:30 | Lu García | Sin experiencia">Inscribirme</button>
             </li>
+            <li class="ins-grupo"><span class="ins-pill llena">Con experiencia</span></li>
             <li>
               <div class="ins-hora">Martes <i>10:30 a 13:30</i></div>
               <div class="ins-con">con Gonza Gravano</div>
-              <div class="ins-con">$ 90.000 por mes</div>
-              <span class="ins-pill llena">Con experiencia</span>
               <button type="button" class="ins-insc" data-clase="Taller de actuación" data-horario="Martes 10:30 a 13:30 · con Gonza Gravano" data-valor="Martes 10:30 a 13:30 | Gonzalo Gravano | Con experiencia">Inscribirme</button>
             </li>
             <li>
               <div class="ins-hora">Martes <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Gonza Gravano</div>
-              <div class="ins-con">$ 90.000 por mes</div>
-              <span class="ins-pill llena">Con experiencia</span>
               <button type="button" class="ins-insc" data-clase="Taller de actuación" data-horario="Martes 18:30 a 21:30 · con Gonza Gravano" data-valor="Martes 18:30 a 21:30 | Gonzalo Gravano | Con experiencia">Inscribirme</button>
             </li>
             <li>
               <div class="ins-hora">Jueves <i>10:30 a 13:30</i></div>
               <div class="ins-con">con Gonza Saludjián</div>
-              <div class="ins-con">$ 90.000 por mes</div>
-              <span class="ins-pill llena">Con experiencia</span>
               <button type="button" class="ins-insc" data-clase="Taller de actuación" data-horario="Jueves 10:30 a 13:30 · con Gonza Saludjián" data-valor="Jueves 10:30 a 13:30 | Gonzalo Saludjian | Con experiencia">Inscribirme</button>
             </li>
             <li>
               <div class="ins-hora">Jueves <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Gonza Saludjián</div>
-              <div class="ins-con">$ 90.000 por mes</div>
-              <span class="ins-pill llena">Con experiencia</span>
               <button type="button" class="ins-insc" data-clase="Taller de actuación" data-horario="Jueves 18:30 a 21:30 · con Gonza Saludjián" data-valor="Jueves 18:30 a 21:30 | Gonzalo Saludjian | Con experiencia">Inscribirme</button>
             </li>
           </ul>
@@ -387,21 +405,19 @@ img,iframe{max-width:100%}
           <button type="button" class="ins-card-hd" aria-expanded="false" aria-controls="h1">
             <span class="ins-h3">montaje de <i>obra</i></span>
             <span class="ins-pill llena">Últimos cupos</span>
-            <p>Arman el elenco, ensayan y montan una obra de verdad. Estrenan una temporada con funciones en nuestro teatro.</p>
+            <p>Sumate a una obra de verdad. Ensayan dos meses y estrenan 4 funciones en el teatro con público de verdad.</p>
             <svg class="ins-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
           </button>
           <ul class="ins-horarios" id="h1">
-            <li class="ins-dur">2 meses | Del 5/1 al 28/2</li>
+            <li class="ins-datos"><dl class="ins-info"><dt>Duración</dt><dd>Ensayos durante enero y febrero. Estreno y funciones en marzo.</dd><dt>Frecuencia</dt><dd>1 ensayo por semana, de 3 horas</dd><dt>Cierre</dt><dd>Temporada de 4 funciones en nuestro teatro</dd><dt>Valor</dt><dd>$ 160.000 por mes. Se abonan solo los meses de ensayo (enero y febrero).</dd><dt>Dónde</dt><dd>Zufriategui 1387, Vicente López</dd><dt>Inscripción</dt><dd>Elegí tu grupo de montaje, completá el formulario de inscripción y te contactamos por WhatsApp en los próximos días para confirmar tu lugar.</dd><dt class="ins-solo">Elegí tu grupo</dt></dl></li>
             <li>
               <div class="ins-hora">Viernes <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Gonza Saludjián</div>
-              <div class="ins-con">$ 160.000 por mes</div>
               <button type="button" class="ins-insc" data-clase="Montaje de obra" data-horario="Viernes 18:30 a 21:30 · con Gonza Saludjián" data-valor="Montaje teatral | Viernes 18:30 a 21:30 | Gonzalo Saludjian">Inscribirme</button>
             </li>
             <li>
               <div class="ins-hora">Sábado <i>10:30 a 13:30</i></div>
               <div class="ins-con">con Gonza Gravano</div>
-              <div class="ins-con">$ 160.000 por mes</div>
               <button type="button" class="ins-insc" data-clase="Montaje de obra" data-horario="Sábado 10:30 a 13:30 · con Gonza Gravano" data-valor="Montaje teatral | Sábados 10:30 a 13:30 | Gonzalo Gravano">Inscribirme</button>
             </li>
           </ul>
@@ -413,11 +429,10 @@ img,iframe{max-width:100%}
             <svg class="ins-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
           </button>
           <ul class="ins-horarios" id="h2">
-            <li class="ins-dur">4 clases | 5/1 al 31/1</li>
+            <li class="ins-datos"><dl class="ins-info"><dt>Duración</dt><dd>4 clases, del 6 al 27 de enero</dd><dt>Frecuencia</dt><dd>1 clase por semana, de 3 horas</dd><dt>Valor</dt><dd>Único pago de $ 90.000</dd><dt>Dónde</dt><dd>Zufriategui 1387, Vicente López</dd></dl></li>
             <li>
               <div class="ins-hora">Miércoles <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Gonza Saludjián</div>
-              <div class="ins-con">$ 90.000 por mes</div>
               
               <button type="button" class="ins-insc" data-clase="Combate escénico" data-horario="Miércoles 18:30 a 21:30 · con Gonza Saludjián" data-valor="Combate escénico | Miércoles 18:30 a 21:30 | Gonzalo Saludjian (4 clases)">Inscribirme</button>
             </li>
@@ -430,11 +445,10 @@ img,iframe{max-width:100%}
             <svg class="ins-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
           </button>
           <ul class="ins-horarios" id="h3">
-            <li class="ins-dur">4 clases | 5/1 al 31/1</li>
+            <li class="ins-datos"><dl class="ins-info"><dt>Duración</dt><dd>4 clases, del 7 al 28 de enero</dd><dt>Frecuencia</dt><dd>1 clase por semana, de 3 horas</dd><dt>Valor</dt><dd>Único pago de $ 90.000</dd><dt>Dónde</dt><dd>Zufriategui 1387, Vicente López</dd></dl></li>
             <li>
               <div class="ins-hora">Jueves <i>18:30 a 21:30</i></div>
               <div class="ins-con">con Keisy Barrera</div>
-              <div class="ins-con">$ 90.000 por mes</div>
               
               <button type="button" class="ins-insc" data-clase="Expresión vocal para teatro" data-horario="Jueves 18:30 a 21:30 · con Keisy Barrera" data-valor="Teatro y expresión vocal | Jueves 18:30 a 21:30 | Keisy Barrera (4 clases)">Inscribirme</button>
             </li>
@@ -447,12 +461,26 @@ img,iframe{max-width:100%}
     <section class="ins-sec" id="clases2027">
       <p class="ins-eyebrow">Ya está abierta la preinscripción</p>
       <h2 class="ins-h2">clases anuales <i>2027</i></h2>
-      <div class="ins-anual">
-        <div>
-          <h3 class="ins-h3">formación actoral <i>anual</i></h3>
-          <p>Grupos de entrenamiento para todos los niveles, de marzo a diciembre.</p>
-        </div>
-        <a class="ins-anual-btn" href="inscripcion.html" id="abrir-anual">Preinscripción <span aria-hidden="true">→</span></a>
+      <div class="ins-cards ins-cards-anual">
+        <article class="ins-card ins-card-anual" id="anual-info">
+          <button type="button" class="ins-card-hd" aria-expanded="false" aria-controls="h4">
+            <span class="ins-h3">formación actoral <i>anual</i></span>
+            <p>Grupos de entrenamiento para todos los niveles, de marzo a diciembre.</p>
+            <svg class="ins-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+          </button>
+          <div class="ins-horarios" id="h4">
+            <dl class="ins-info">
+              <dt>Cursada</dt><dd>De marzo a diciembre. Arrancamos a principios de marzo.</dd>
+              <dt>Niveles</dt><dd>Inicial, intermedio y avanzado.</dd>
+              <dt>Grupos</dt><dd>Hasta 16 personas. Reducidos para acompañar bien el recorrido de cada alumno.</dd>
+              <dt>Frecuencia</dt><dd>1 clase por semana, de 3 horas</dd>
+              <dt>Días, horarios y valor</dt><dd>En febrero te vamos a enviar toda la información sobre los días, horarios y aranceles del nuevo ciclo.</dd>
+              <dt>Dónde</dt><dd>Zufriategui 1387, Vicente López</dd>
+              <dt>Proceso de inscripción</dt><dd>Completá este formulario de preinscripción para guardar tu lugar. Si nunca fuiste alumno en TC, en febrero te contactamos para una entrevista virtual, así nos conocemos y te ayudamos a seleccionar bien el grupo y los horarios que mejor se ajusten a vos.</dd>
+            </dl>
+            <a class="ins-anual-btn" href="inscripcion.html" id="abrir-anual">Preinscripción <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -725,11 +753,17 @@ img,iframe{max-width:100%}
       var card=btn.closest('.ins-card');
       var abierta=card.classList.toggle('abierta');
       btn.setAttribute('aria-expanded',abierta?'true':'false');
+      /* Cada desplegable abierto tiene su propio link para compartir */
+      var link=card.id==='anual-info'?'anual':card.id;
+      if(link && history.replaceState){
+        if(abierta) history.replaceState(null,'','#'+link);
+        else if(location.hash==='#'+link) history.replaceState(null,'',location.pathname+location.search);
+      }
     });
   });
 
   /* ---- En compu: todas las cards cerradas con la misma altura (la de la más alta) ---- */
-  var cabezas=document.querySelectorAll('.ins-card-hd');
+  var cabezas=document.querySelectorAll('#verano .ins-card-hd');
   function igualar(){
     cabezas.forEach(function(c){ c.style.minHeight=''; });
     if(window.innerWidth<=760) return;
@@ -778,10 +812,9 @@ img,iframe{max-width:100%}
     document.getElementById('v-elegido-curso').textContent=curso;
     document.getElementById('v-elegido-horario').textContent=btn.dataset.horario;
     // Fechas y precio, tomados de la card y del horario elegido
-    var dur=btn.closest('.ins-card').querySelector('.ins-dur');
-    var datos=btn.closest('li').querySelectorAll('.ins-con');
-    var precio=datos.length>1?datos[datos.length-1].textContent:'';
-    document.getElementById('v-elegido-extra').textContent=[dur?dur.textContent:'',precio].filter(Boolean).join(' · ');
+    // Duración y valor salen del recuadro de datos de la card
+    function dato(nombre){ var r=''; btn.closest('.ins-card').querySelectorAll('.ins-info dt').forEach(function(dt){ if(dt.textContent.trim()===nombre) r=dt.nextElementSibling.firstChild.textContent.split('. ')[0].replace(/\.$/,''); }); return r; }
+    document.getElementById('v-elegido-extra').textContent=[dato('Duración'),dato('Valor')].filter(Boolean).join(' · ');
     if(!form.hidden){
       elegido.hidden=false; estado.className='tc-estado'; estado.textContent='';
       form.querySelectorAll('.tc-invalid').forEach(function(el){ el.classList.remove('tc-invalid'); });
@@ -1039,14 +1072,15 @@ img,iframe{max-width:100%}
 <script>
 /* ---- Links directos ----
    /inscripciones.html#actuacion  #montaje  #combate  #vocal  -> abre esa tarjeta
-   /inscripciones.html#verano  #clases2027                        -> va a la sección
+   /inscripciones.html#anual  (o #clases2027)                 -> abre la tarjeta de clases anuales
+   /inscripciones.html#verano                                 -> va a la sección
    /inscripciones.html#preinscripcion                         -> abre el formulario 2027 */
 (function(){
   function irAlHash(){
     var id=decodeURIComponent(location.hash.slice(1));
     if(!id) return;
     /* link viejo #anual: sigue funcionando y pasa a #clases2027 */
-    if(id==='anual'){ history.replaceState(null,'','#clases2027'); document.getElementById('clases2027').scrollIntoView(); return; }
+    if(id==='anual'||id==='clases2027'){ var ca=document.getElementById('anual-info'); if(ca && !ca.classList.contains('abierta')){ ca.classList.add('abierta'); ca.querySelector('.ins-card-hd').setAttribute('aria-expanded','true'); } document.getElementById('clases2027').scrollIntoView(); return; }
     if(id==='preinscripcion'){
       var b=document.getElementById('abrir-anual');
       if(b){ document.getElementById('clases2027').scrollIntoView(); b.click(); }
